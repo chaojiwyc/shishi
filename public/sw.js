@@ -1,7 +1,7 @@
 'use strict';
 // 本文件是模板，执行 node generate.cjs <部署目录> 后再部署生成的 public/sw.js。
 const SHELL_FILES = {
-  "revision": "0a00ae3bb920f79e587fc8b8497acd8976acacf82fdf6fffbba8550a81093040",
+  "revision": "996a019b4e8b83f8e4c8282e29ef6d820b6fcab3f81916de0dc565ef4ae40ab9",
   "assets": [
     [
       "/",

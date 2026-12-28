@@ -1,10 +1,10 @@
 'use strict';
 
-// Only the six fields represented by StudyMerge travel over the network.
+// Only the shared fields represented by StudyMerge travel over the network.
 // Each local save writes the document and local-only preferences together in one operation.
 globalThis.ShishiCloud = (() => {
   const M = globalThis.StudyMerge;
-  const shared = new Set(['sessions','tasks','subjects','subjectSettings','goal','examDate']);
+  const shared = new Set(['sessions','tasks','subjects','subjectSettings','goal','examDate','countdownName','countdownVisible']);
   const identifier = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), v => v.toString(16).padStart(2,'0')).join('');
   const actor = identifier(); // Independent writers, including two tabs, cannot share counters.
   let key, model, defaults, state, knownRaw = null, blocked = false;

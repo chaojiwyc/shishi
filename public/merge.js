@@ -35,6 +35,15 @@
   const minutes = x => Number.isInteger(x) && x >= 0 && x <= 1440;
   const identity = x => (name(x) || Number.isSafeInteger(x));
   const defaults = {goal: 120, examDate: null};
+  // A title, date and visibility describe one goal. Resolve them together so
+  // concurrent edits cannot pair a title with the other device's date.
+  function countdown(nameValue,date,visible) {
+    requireValid(name(nameValue) && nameValue===nameValue.trim() && nameValue.length<=24 &&
+      !/[\u0000-\u001f\u007f]/u.test(nameValue) && !nameValue.endsWith('倒计时') &&
+      typeof visible==='boolean' && day(date) && (date!==null || nameValue==='考研'));
+    // Original clients stored just the date. Keep that representation for the default goal.
+    return nameValue==='考研' && visible ? date : {name:nameValue,date,visible};
+  }
   const lists = ['sessions', 'tasks', 'subjects', 'subjectSettings'];
   const scalar = kind => own(defaults, kind);
   const keyFor = (kind, v) => kind === 'subjects' ? v :
@@ -50,6 +59,7 @@
         requireValid(minutes(v) && v > 0);
         return v;
       case 'examDate':
+        if (exact(v,['name','date','visible'])) return countdown(v.name,v.date,v.visible);
         requireValid(day(v));
         return v;
       case 'subjects':
@@ -167,7 +177,9 @@
       seen.set(deviceId,count);
       records.set(id,{kind,key,seen,heads:new Map([[deviceId,[deviceId,now,value]]])});
     }
-    for (const kind of Object.keys(defaults)) change(kind,'',valueFor(kind,data[kind]));
+    change('goal','',valueFor('goal',data.goal));
+    change('examDate','',countdown(own(data,'countdownName')?data.countdownName:'考研',
+      data.examDate,own(data,'countdownVisible')?data.countdownVisible:true));
     for (const kind of lists) {
       const values = data[kind];
       requireValid(Array.isArray(values));
@@ -189,11 +201,17 @@
   function apply(doc,data) {
     requireValid(isObject(data));
     const output = {...data, ...defaults};
+    if (own(data,'countdownName')) output.countdownName='考研';
+    if (own(data,'countdownVisible')) output.countdownVisible=true;
     for (const kind of lists) output[kind] = [];
     // 物化新的同步字段，原始计时器和其他设备专有引用不变。
     for (const row of Array.from(read(doc).values()).sort(order)) {
       const value = winner(row);
-      if (scalar(row.kind)) output[row.kind] = value;
+      if (row.kind==='examDate' && isObject(value)) {
+        output.examDate=value.date;
+        output.countdownName=value.name;
+        output.countdownVisible=value.visible;
+      } else if (scalar(row.kind)) output[row.kind] = value;
       else if (value !== null) output[row.kind].push(value);
     }
     output.sessions.sort((a,b)=>a.start-b.start || byKey(String(a.id),String(b.id)));

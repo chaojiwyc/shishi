@@ -176,3 +176,30 @@ test('另一 JavaScript 上下文可以处理主上下文的普通 JSON 文档',
   assert.deepEqual(value(remote),profile());
 });
 
+
+test('倒计时的名称、日期与显隐一起解决冲突，旧备份不覆盖当前目标',()=>{
+  const a=edit(seed,'A',3000,d=>Object.assign(d,{countdownName:'高考',examDate:'2028-06-07',countdownVisible:true}));
+  const b=edit(seed,'B',4000,d=>Object.assign(d,{countdownName:'毕业',examDate:'2028-07-01',countdownVisible:false}));
+  const combined=merge(a,b);
+  assert.deepEqual(merge(b,a),combined);
+  assert.deepEqual(value(combined),value(b));
+  assert.deepEqual(capture(combined,profile(),'import',5000,true),combined);
+  const reset=edit(combined,'C',6000,d=>Object.assign(d,{countdownName:'考研',countdownVisible:true,examDate:null}));
+  const restored=apply(reset,value(b));
+  assert.equal(restored.countdownName,'考研');
+  assert.equal(restored.countdownVisible,true);
+  assert.equal(restored.examDate,null);
+  assert.deepEqual(restored.sessions,profile().sessions);
+});
+
+test('倒计时兼容仅含日期的旧数据，并拒绝无效名称、日期和开关',()=>{
+  const freshGoal={...fresh(),countdownName:'毕业',countdownVisible:false};
+  const old=apply(seed,freshGoal);
+  assert.equal(old.examDate,'2027-12-18');
+  assert.equal(old.countdownName,'考研');
+  assert.equal(old.countdownVisible,true);
+  for(const patch of [{countdownName:''},{countdownName:'abc\nxyz'},{countdownName:'考研倒计时'},
+    {countdownName:'x'.repeat(25)},{countdownName:'毕业',examDate:null},{countdownVisible:0},{examDate:'2027-02-29'}]){
+    assert.throws(()=>capture(seed,{...profile(),...patch},'A',3000));
+  }
+});

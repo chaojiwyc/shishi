@@ -57,6 +57,8 @@ const STORAGE_KEY = 'study-supervisor-v1';
 
 const defaultData = () => ({
   examDate: null,
+  countdownName: '考研',
+  countdownVisible: true,
   subjectSettings: [],
   reminderDays: 7,
   backupSince: Date.now(),
@@ -1071,31 +1073,105 @@ document.addEventListener('click', (e) => {
 /* ==================== 总渲染 ==================== */
 // 只比较日历日期，避免学习日偏移和夏令时影响。
 const tentativeExam = '2027-12-18';
+const countdownLabel = value => value.trim().replace(/(?:倒计时\s*)+$/u, '').trim();
+const countdownDays = date => (Date.parse(date) - Date.parse(calendarTodayKey())) / 86400000;
+function countdownMessage(name,days) {
+  if (days > 0) return String(days);
+  const exam=['考研','高考','考公','四六级'].includes(name);
+  if (days===0) return exam?'今天考试':'就是今天';
+  return exam?'考试已结束':'目标日已过';
+}
+
 function renderExam() {
-  const target = data.examDate || tentativeExam;
-  const days = (Date.parse(target) - Date.parse(calendarTodayKey())) / 86400000;
-  $('.days').classList.toggle('long',days >= 10000);
-  $('#daysLeft').textContent = days > 0 ? days : days === 0 ? '今天考试' : '考试已结束';
-  $('#dayUnit').textContent = days > 0 ? '天' : '';
-  $('.days').classList.toggle('message', days <= 0);
-  $('#examLabel').textContent = (data.examDate ? '初试 ' : '暂定 ') + target.replaceAll('-', '.');
+  const name=data.countdownName || '考研';
+  const hidden=data.countdownVisible===false;
+  $('#countdownCard').hidden=hidden;
+  $('#restoreCountdown').hidden=!hidden;
+  const target=data.examDate || tentativeExam;
+  const days=countdownDays(target);
+  $('#countdownText').textContent=name+'倒计时';
+  $('#countdownCard').classList.toggle('wide-title',name.length>6);
+  $('.days').classList.toggle('long',days>=10000);
+  $('#daysLeft').textContent=countdownMessage(name,days);
+  $('#dayUnit').textContent=days>0?'天':'';
+  $('.days').classList.toggle('message',days<=0);
+  const prefix=!data.examDate?'暂定 ':name==='考研'?'初试 ':'';
+  $('#examLabel').textContent=prefix+target.replaceAll('-', '.');
+  $('#editExam').setAttribute('aria-label','编辑倒计时，'+$('#examLabel').textContent);
 }
 
 function setupExam() {
-  const dialog = $('#examDialog');
-  const input = $('#examDate');
-  $('#editExam').onclick = () => {
-    input.min = calendarTodayKey();
-    input.value = data.examDate || tentativeExam;
+  const dialog=$('#examDialog'), input=$('#examDate'), title=$('#countdownName');
+  const visible=$('#countdownVisible'), warning=$('#countdownError');
+  const choices=Array.from(document.querySelectorAll('#countdownChoices button'));
+  const known=name=>choices.some(c=>c.dataset.preset && c.dataset.preset===name);
+  const signature=()=>JSON.stringify([data.examDate,data.countdownName,data.countdownVisible]);
+  let openedWith, draftName='', usingTentative=false;
+
+  function preview() {
+    const name=countdownLabel(title.value);
+    title.setCustomValidity(!name?'请输入目标名称':/[\u0000-\u001f\u007f]/u.test(name)?'请使用单行文字':'');
+    $('#countdownSuffix').hidden=title.value.trim().endsWith('倒计时');
+    const selected=known(name)?name:'';
+    choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preset===selected)));
+    if (!selected) draftName=title.value;
+    // The tentative graduate exam date must not turn into another exam's date.
+    if (usingTentative) input.value=name==='考研'?tentativeExam:'';
+    const days=countdownDays(input.value);
+    $('#previewTitle').textContent=(name||'我的目标')+'倒计时';
+    $('#previewDays').textContent=Number.isFinite(days)?
+      (days>0?'还有 '+days+' 天':countdownMessage(name,days)):'请选择目标日期';
+    $('#previewDays').classList.toggle('needs-date',!Number.isFinite(days));
+  }
+  function open() {
+    openedWith=signature();
+    title.value=data.countdownName||'考研';
+    draftName=known(title.value)?'':title.value;
+    usingTentative=!data.examDate;
+    const today=calendarTodayKey();
+    input.min=data.examDate && data.examDate<today?data.examDate:today;
+    input.value=data.examDate || tentativeExam;
+    visible.checked=true; // Opening via the restore shortcut offers to show the card again.
+    warning.hidden=true;
+    preview();
     dialog.showModal();
-  };
-  $('#cancelExam').onclick = () => dialog.close();
-  $('#examForm').onsubmit = event => {
+    dialog.scrollTop=0;
+  }
+  $('#editExam').onclick=$('#countdownTitle').onclick=$('#restoreCountdown').onclick=open;
+  $('#closeExam').onclick=$('#cancelExam').onclick=()=>dialog.close();
+  title.oninput=preview;
+  input.oninput=input.onchange=()=>{usingTentative=false;preview();};
+  choices.forEach(button=>{
+    button.onclick=()=>{
+      const preset=button.dataset.preset;
+      title.value=preset||draftName;
+      preview();
+      if(!preset){title.focus();title.select();}
+    };
+  });
+  $('#examForm').onsubmit=event=>{
     event.preventDefault();
-    data.examDate = input.value;
-    saveData();
+    if(openedWith!==signature()){
+      warning.textContent='另一台设备已更新倒计时。请重新打开，核对后再保存。';
+      warning.hidden=false;
+      return;
+    }
+    const name=countdownLabel(title.value);
+    if(!name || !input.value) return;
+    const old={examDate:data.examDate,countdownName:data.countdownName,countdownVisible:data.countdownVisible};
+    data.countdownName=name;
+    data.countdownVisible=visible.checked;
+    data.examDate=usingTentative && name==='考研' && input.value===tentativeExam?null:input.value;
+    if(!saveData()){
+      Object.assign(data,old);
+      warning.textContent='未能保存，请检查本机存储空间后重试。';
+      warning.hidden=false;
+      return;
+    }
     renderExam();
     dialog.close();
+    if(!data.countdownVisible) $('#restoreCountdown').focus({preventScroll:true});
+    else if(!old.countdownVisible) $('#countdownTitle').focus({preventScroll:true});
   };
   function refresh() {
     renderExam();

@@ -271,3 +271,12 @@ test('数据库缺失、压缩数据损坏或内部文档异常返回不可用�
     assert.deepEqual(raw(),before);
   }
 });
+
+test('更新目标后可完整读回隐藏的倒计时，学习记录和任务保持原样',async t=>{
+  const {capture,put,get,materialize}=setup(t);
+  const first=capture(sample());
+  assert.equal((await put(0,first)).status,200);
+  const next={...sample(),examDate:'2028-04-16',countdownName:'半程马拉松',countdownVisible:false};
+  assert.equal((await put(1,capture(next,'laptop',43,first))).status,200);
+  assert.deepEqual(materialize((await get()).body.document),next);
+});

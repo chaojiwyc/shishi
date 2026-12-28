@@ -182,3 +182,95 @@ button,input,select {font-family:inherit}
   #focusWake {padding:6px 14px}
   #focusInfo {font-size:16px}
 }
+/* 自定义倒计时 */
+#countdownTitle {
+  display:inline-flex;max-width:100%;align-items:center;gap:9px;font:inherit;color:inherit;
+  letter-spacing:inherit;background:none;border:0;text-align:left;cursor:pointer;border-radius:5px;
+}
+#countdownTitle:focus-visible {outline-color:var(--gold)}
+#countdownText {overflow-wrap:anywhere;text-shadow:0 1px 4px #052f2b45}
+#countdownTitle .glyph {position:static;z-index:auto;width:16px;height:16px;opacity:.86}
+#countdownTitle:hover .glyph,#countdownTitle:focus-visible .glyph {opacity:.95}
+.exam.wide-title h1 {max-width:55%;letter-spacing:1px;line-height:1.42}
+.exam.wide-title:after {
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(100deg,#032a2466 10%,#02242280 47%,transparent 74%);pointer-events:none
+}
+.timer-extras,.countdown-head,.countdown-actions,#examForm .countdown-toggle {
+  display:flex;align-items:center;justify-content:space-between;gap:12px
+}
+.timer-extras {gap:16px}
+#examDialog {
+  width:min(432px,94vw);padding:22px 26px 24px;max-height:92vh;max-height:92dvh;
+  overscroll-behavior:contain;overflow:auto;border-radius:23px;background:var(--card);
+  box-shadow:0 20px 80px #001b2245
+}
+#examForm {text-align:left}
+#examForm h2 {font-size:21px;letter-spacing:.04em;margin:0}
+.countdown-head {margin:-5px 0 13px}
+#closeExam {
+  display:grid;place-items:center;border:0;background:none;color:var(--muted);
+  border-radius:50%;width:40px;height:40px;cursor:pointer
+}
+#closeExam:hover {background:var(--bg);color:var(--accent)}
+.countdown-preview {
+  display:grid;align-content:center;gap:4px;min-height:92px;overflow:hidden;
+  margin-bottom:20px;border-radius:15px;padding:16px 18px;color:#fff;
+  background:linear-gradient(90deg,#012c28ed,#074f4282 55%,transparent 86%),url(dawn.png) center 50% / cover
+}
+[data-theme=night] .countdown-preview {
+  background-image:linear-gradient(90deg,#011e25e8,#011e2566 65%,transparent),url(moon.png)
+}
+#previewTitle {font-size:15px;font-weight:600;letter-spacing:1px;max-width:78%;overflow-wrap:anywhere;text-shadow:0 1px 3px #001f28}
+#previewDays {font-size:24px;line-height:1.3;color:var(--gold);letter-spacing:1px}
+#previewDays.needs-date {font-size:17px}
+#examForm label {font-weight:600;font-size:15px}
+.countdown-input {position:relative}
+#examForm :is(#countdownName,#examDate) {
+  display:block;font:inherit;font-size:16px;min-width:0;height:46px;color:var(--text);background:var(--bg);
+  border-radius:11px;padding:10px 13px;margin:7px 0 0;border:1px solid var(--border)
+}
+#examForm #countdownName {padding-right:78px}
+.countdown-input span {position:absolute;top:50%;right:14px;transform:translateY(-50%);font-size:14px;color:var(--muted);border-left:1px solid var(--border);padding-left:12px}
+#countdownChoices {display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 19px}
+#countdownChoices button {
+  flex:1 0 auto;border:1px solid var(--border);border-radius:999px;cursor:pointer;white-space:nowrap;
+  color:var(--muted);background:transparent;min-height:35px;padding:6px 10px;font-size:14px
+}
+#countdownChoices button:hover {border-color:var(--accent)}
+#countdownChoices button[aria-pressed=true] {background:#e5f4ec;border-color:#a5cfbf;color:var(--accent);font-weight:600}
+[data-theme=night] #countdownChoices button[aria-pressed=true] {background:#16483f;border-color:#387865}
+#examForm .countdown-toggle {padding:18px 0;margin-top:19px;border-top:1px solid var(--border);cursor:pointer}
+.countdown-toggle small {display:block;color:var(--muted);font-weight:400;font-size:13px;margin-top:3px}
+#examForm #countdownVisible {
+  appearance:none;position:relative;cursor:pointer;flex:none;border:0;background:#829592;
+  width:46px;height:26px;margin:0;padding:0;border-radius:18px
+}
+#examForm #countdownVisible:checked {background:#087668}
+#countdownVisible:before {
+  content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;
+  border-radius:50%;background:white;box-shadow:0 1px 4px #05231b40
+}
+#countdownVisible:checked:before {transform:translateX(20px)}
+#countdownError {color:#ad3a27;margin-bottom:12px;font-size:14px}
+[data-theme=night] #countdownError {color:#ffb4a4}
+#examForm .btn {min-height:45px}
+@media(max-width:640px){
+  .exam.wide-title h1 {max-width:94%;letter-spacing:.5px}
+  .exam.wide-title:after {background:linear-gradient(180deg,#052e2c9c,transparent 80%)}
+  #examDialog {padding:18px}
+  #countdownChoices {gap:5px;margin-bottom:16px}
+  #countdownChoices button {padding:6px 8px;min-height:39px}
+  .countdown-preview {min-height:83px;margin-bottom:15px}
+  #examForm .countdown-toggle {margin-top:16px;padding:16px 0}
+}
+@media(max-width:370px) {
+  #examDialog {padding:16px}
+  #countdownChoices button {padding:6px 5px;font-size:13px}
+  .timer-extras {gap:10px}
+  #restoreCountdown .glyph {display:none}
+}
+@media(max-height:550px) {
+  .countdown-preview {display:none}
+  #examForm .countdown-toggle {margin-top:12px;padding:10px 0}
+}

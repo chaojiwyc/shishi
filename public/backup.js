@@ -53,6 +53,13 @@ function readBackup(text) {
       !(d.examDate===null||key(d.examDate))||![0,7,14,30].includes(d.reminderDays)||
       !validRows(d.subjectSettings,s=>str(s.name)&&str(s.color)&&/^#[a-f\d]{6}$/i.test(s.color)&&Number.isInteger(s.minutes)&&s.minutes>=0&&s.minutes<=1440)||
       !validRows(d.quotePool,q=>str(q.text))||!(d.todayQuote===null||key(d.todayQuote?.date)&&str(d.todayQuote.text))) bad();
+  // Version 1 exports before customizable countdowns only contained examDate.
+  const countdownName=d.countdownName===undefined?'考研':d.countdownName;
+  const countdownVisible=d.countdownVisible===undefined?true:d.countdownVisible;
+  if(!str(countdownName) || !countdownName || countdownName!==countdownName.trim() ||
+     countdownName.length>24 || /[\u0000-\u001f\u007f]/u.test(countdownName) ||
+     countdownName.endsWith('倒计时') || typeof countdownVisible!=='boolean' ||
+     (d.examDate===null && countdownName!=='考研')) bad();
   const t=d.timer;
   if (!t||!['stopwatch','pomodoro'].includes(t.mode)||!['work','break'].includes(t.phase)||
       !str(t.subject)||![t.workMs,t.breakMs,t.phaseTotal].every(n=>positive(n)&&Number.isSafeInteger(n))||
@@ -68,7 +75,7 @@ function readBackup(text) {
       !d.sessions.some(s=>String(s.id)===t.recordId);
     timer.recordId=valid?t.recordId:ShishiCloud.identifier();
   }
-  return {...defaultData(),timer,examDate:d.examDate,goal:d.goal,subjects:d.subjects,
+  return {...defaultData(),timer,examDate:d.examDate,countdownName,countdownVisible,goal:d.goal,subjects:d.subjects,
     subjectSettings:d.subjectSettings,sessions:d.sessions,tasks:d.tasks,reminderDays:d.reminderDays,
     quotePool:d.quotePool,todayQuote:d.todayQuote,quoteUpdatedAt:Number(d.quoteUpdatedAt)||0,lastBackup:file.createdAt};
 }
