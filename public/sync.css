@@ -1,0 +1,130 @@
+/* 拾时 · 云同步面板 */
+#syncButton,#closeSync {
+  display:inline-flex;flex:none;align-items:center;justify-content:center;gap:6px;cursor:pointer;
+  background:var(--bg);border:1px solid var(--border);color:var(--accent);border-radius:30px;
+  padding:0 11px;min-height:36px;font-weight:600;font-size:14px;line-height:1.2;white-space:nowrap;
+}
+#syncButton .glyph,#closeSync .glyph {height:20px;width:20px}
+#syncButton:hover,#closeSync:hover {border-color:var(--accent)}
+#syncButton:not([data-state=synced]) .cloudCheck {display:none}
+#syncButton[data-state=error] {color:#92500b;background:#fff1d8;border-color:#e7b876}
+#syncButton[data-state=busy] .glyph {animation:breathe 1.1s ease-in-out infinite alternate}
+@keyframes breathe { to {opacity:.55} }
+#syncShort {font-size:14px;font-weight:600}
+#syncDialog,#mergeDialog {
+  width:min(470px,94vw);padding:24px 26px 20px;background:var(--card);color:var(--text);
+  max-height:calc(100vh - 42px);max-height:calc(100dvh - var(--safe-top,0px) - var(--safe-bottom,0px) - 32px);
+  overflow:auto;overscroll-behavior:contain;text-align:left;box-shadow:0 18px 80px #001f2240;
+}
+#syncDialog h2,#mergeDialog h2 {font-size:21px;letter-spacing:.03em;margin:0;line-height:1.5}
+#syncDialog h3 {font-size:16px;line-height:1.5;margin:0 0 5px}
+#syncDialog p,#mergeDialog p {font-size:14px;line-height:1.7;color:var(--muted);margin:4px 0 0;overflow-wrap:anywhere}
+#syncDialog button,#syncDialog a,#mergeDialog button {font-size:14px;min-height:42px;text-decoration:none}
+#syncDialog .btn,#mergeDialog .btn {display:inline-flex;align-items:center;justify-content:center;margin:0;white-space:nowrap}
+#syncDialog output {display:block;font-size:14px;line-height:1.6;color:var(--accent);overflow-wrap:anywhere}
+#syncDialog output:not(:empty) {margin-top:8px}
+#syncDialog #closeSync {min-height:40px;width:40px;border:none;padding:0;color:var(--muted);background:none}
+#syncDialog #closeSync:hover {background:var(--bg);color:var(--accent)}
+.syncHeading,.syncReport,.syncDevice,.syncActions,.syncRow {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.syncHeading {margin:0 -5px 14px 0}
+.syncInfo {background:#edf6f1;border-radius:16px;padding:17px}
+[data-theme=night] .syncInfo {background:#163538}
+#syncDialog .syncInfo strong {color:var(--accent);font-size:17px}
+#syncDialog .syncInfo p {color:var(--text)}
+#syncDialog #syncWhen {font-size:13px;line-height:1.5;color:var(--muted)}
+#syncDialog #syncMessage {margin-top:10px}
+.syncDevice,.syncLegacy {padding:18px 0;border-bottom:1px solid var(--border)}
+.syncRow {flex-wrap:wrap;justify-content:flex-start;gap:6px 16px;margin-bottom:-6px}
+.syncDevice #phoneCode {display:block;width:120px;height:auto;flex:none;background:white;border-radius:12px;border:1px solid #dce6e0}
+#syncDialog #mergeFileBtn {margin-top:12px}
+#syncMore {padding-top:15px}
+#syncMore summary {cursor:pointer;font-size:14px;color:var(--muted);min-height:32px;line-height:32px}
+#mergeDialog p {margin:12px 0}
+.syncActions {justify-content:flex-end;margin-top:20px}
+#deviceNote,.site-footer #syncFooter {font-size:14px}
+#deviceNote[data-warning] {color:#a74f0b}
+[data-theme=night] #deviceNote[data-warning] {color:#ffd595}
+#syncAlert {padding:11px 14px;line-height:1.65;font-size:14px;color:#713b07;margin-bottom:16px;background:#fff1d8;border-radius:12px}
+#syncAlert button {margin-inline-start:6px;color:inherit;font-size:14px;background:none;text-decoration:underline;border:0;cursor:pointer}
+@media(min-width:861px) {
+  .header-inner {grid-template-columns:minmax(124px,1fr) auto minmax(max-content,1fr);gap:12px}
+  .header-badges {gap:11px}
+  .header-badges .badge+.badge {padding-left:11px}
+}
+@media(max-width:1190px) {
+  #syncButton {width:36px;height:36px;padding:0}
+  #syncShort {display:none}
+}
+@media(min-width:861px) and (max-width:1020px) {
+  .header-badges .badge:first-child {display:none}
+  .header-badges .badge+.badge {border:none;padding-left:0}
+}
+@media(max-width:600px) {
+  #syncButton {width:40px;height:40px}
+  #syncDialog,#mergeDialog {padding:18px 18px 14px}
+  .syncDevice #phoneCode {width:102px}
+  .syncInfo {padding:14px}
+  #syncDialog #syncNow,#syncDialog #syncLogin {padding:9px 14px}
+  .header-badges {gap:7px}
+  .header-badges .badge:first-child {display:none}
+  .header-badges .badge+.badge {border-left:0;padding-left:0}
+  #syncDialog .syncRow {margin-bottom:-7px}
+  .site-footer span[aria-hidden] {display:none}
+  #deviceNote {display:block;line-height:1.65;padding-top:4px}
+}
+@media(max-width:370px) {
+  .header-badges {gap:5px}
+  #syncDialog,#mergeDialog {padding:14px}
+  #syncDialog .syncInfo p {font-size:13px}
+  .syncDevice #phoneCode {width:90px}
+}
+@media(max-width:345px) {.site-header .header-badges .badge {display:none}}
+@media(prefers-reduced-motion:reduce) {#syncButton .glyph {animation:none!important}}
+
+#syncDialog .syncReport .btn {flex:none;min-width:96px}
+#syncFooter,#syncAlert button,#syncMore summary {min-height:42px}
+#syncMore summary {line-height:42px}
+.syncHeading {position:sticky;top:-24px;padding:7px 0;background:var(--card);z-index:1;margin-top:-7px}
+@media(max-width:600px){.syncHeading{top:-18px}}
+@media(max-width:370px){.syncHeading{top:-14px}}
+
+[data-theme=night] #syncDialog .syncHeading {background:var(--shade)}
+[data-theme=night] #syncDialog #mergeFileBtn {background:var(--card);border-color:#44625d}
+#syncDialog .syncDevice #phoneCode {image-rendering:pixelated}
+
+/* Keep the handoff visible on an empty notebook. The timer stays on the home screen. */
+#migrationTip,#syncDialog,#mergeDialog {--sync-tint:#e7f3ed;--sync-warn:#81520d}
+[data-theme=night] :is(#migrationTip,#syncDialog,#mergeDialog){--sync-tint:#183638;--sync-warn:#ffe0a5}
+#migrationTip {
+  display:flex;align-items:center;gap:10px;padding:3px 5px 3px 16px;margin-bottom:14px;
+  background:var(--sync-tint);color:var(--accent);border-radius:14px;font-size:14px
+}
+#migrationNote {color:var(--text);font-size:13px;margin-left:12px}
+#migrationTip button {
+  min-height:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+  border:0;background:none;color:var(--accent);font-size:14px;flex:none
+}
+#guideMigration {margin-left:auto;gap:3px;white-space:nowrap;font-weight:600}
+#guideMigration .glyph{width:16px;height:16px}
+#guideMigration:hover{text-decoration:underline}
+#migrationTip #dismissMigration {width:44px;color:var(--muted);border-radius:50%}
+#migrationTip #dismissMigration:hover{background:var(--bg);color:var(--text)}
+#syncDialog .syncLegacy #mergeFileBtn {margin-top:6px;background:var(--sync-tint);color:var(--accent);padding-inline:16px}
+#syncDialog .syncLegacy #mergeFileBtn:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+#syncDialog #migrationHelp summary {color:var(--accent);cursor:pointer;line-height:42px;font-size:14px;font-weight:600}
+#syncDialog #migrationHelp ol {padding:0 6px 4px 22px;color:var(--text);font-size:14px;line-height:1.65}
+#syncDialog #migrationHelp li {margin-bottom:5px}
+#syncDialog #migrationHelp li::marker {color:var(--accent);font-weight:600}
+#mergeDiff {background:var(--sync-tint);border-radius:12px;padding:12px 14px;color:var(--accent);font-weight:600;font-size:15px;line-height:1.7}
+#mergeDialog #mergeWarning {color:var(--sync-warn)}
+#mergeDialog .syncActions button {min-width:88px}
+@media(max-width:680px) {
+  #migrationTip {display:grid;grid-template-columns:auto 1fr auto auto;gap:0 6px;padding:1px 3px 10px 12px;margin-bottom:10px}
+  #migrationTip>span {display:contents}
+  #migrationNote {grid-area:2/1/3/-1;margin:0;padding-right:6px;line-height:1.55}
+  #migrationTip strong,#migrationTip #guideMigration {font-size:13px}
+}
+@media(max-width:370px){
+  #migrationTip>svg {display:none}
+  #migrationTip {grid-template-columns:1fr auto auto;gap:0 3px}
+}

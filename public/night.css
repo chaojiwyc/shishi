@@ -1,0 +1,63 @@
+#themeSwitch {display:grid;place-items:center;border:1px solid var(--border);background:var(--bg);color:var(--pine);cursor:pointer;border-radius:50%;width:34px;height:34px;flex:none}
+#themeSwitch:hover {border-color:var(--accent)}
+#themeSwitch .sun, [data-theme=night] #themeSwitch .moon {display:none}
+[data-theme=night] #themeSwitch .sun {display:block;color:#ffda81}
+@media(max-width:1060px) and (min-width:861px) {
+  .header-badges {gap:8px}
+  .site-header nav a {padding-inline:10px}
+  .header-badges .badge+.badge {padding-left:8px}
+}
+@media(max-width:950px) and (min-width:861px), (max-width:425px) {
+  .header-badges .badge:first-child {display:none}
+  .header-badges .badge+.badge {border-left:0;padding-left:0}
+}
+[data-theme=night] {
+  color-scheme:dark;
+  --bg:#091b21; --card:#12292f; --text:#e4f3ec; --muted:#afc7c3; --accent:#8ae0be;
+  --pine:#116855; --border:#283f44; --shade:#1d363b; --shadow:0 4px 20px #00191f20;
+  --gold:#ffe7b0; --red:#ff9696
+}
+[data-theme=night] .site-header {background:#0c2026}
+[data-theme=night] .wordmark {filter:brightness(0) invert(1)}
+[data-theme=night] .exam {background-image:url(moon.png)}
+[data-theme=night] .exam:before {background:linear-gradient(90deg,#00171ed9,transparent 66%)}
+[data-theme=night] #focusView:before {background:linear-gradient(180deg,#02151e7a,#001b2699 50%,#00151de6),url(moon.png) 65% center/cover}
+[data-theme=night] :is(nav a:not([aria-current]),.subject-picker>.glyph,.quiet:hover) {color:#bedad2}
+[data-theme=night] :is(.site-header nav a:not([aria-current]):hover,.segments button:hover,.subject-option:hover,.subject-option.highlight,.subject-arrow:hover) {background:#244b4c;color:var(--text)}
+[data-theme=night] :is(.mode-switch,.segments,.subject-menu,dialog,.pomo-settings label,.progress-bar,.stat,.soft,.btn:not(.primary):not(.danger),#remindEvery) {background:var(--shade)}
+[data-theme=night] :is(.timer-display,.segments button) {color:var(--text)}
+[data-theme=night] :is(.mode-btn.active,.segments [aria-pressed=true]) {background:#116353;color:#fff}
+[data-theme=night] :is(input:not([type=color]),select,#subjectInput,#planDialog input,#planDialog select) {color:var(--text);background-color:var(--bg);border-color:#385058}
+[data-theme=night] #pauseBtn {background:#ffe4a6;color:#524a28}
+[data-theme=night] .today-empty,[data-theme=night] .quote-card {background:linear-gradient(115deg,#183538,#173238);border-color:var(--border)}
+[data-theme=night] .quote-card:before {color:#cafff122}
+[data-theme=night] .pie-list li.linked {background:color-mix(in srgb,var(--slice) 26%,var(--card))}
+[data-theme=night] .pie-list li:after {background:linear-gradient(to right,var(--slice) var(--width),var(--shade) var(--width))}
+[data-theme=night] .mini-goal:after {background:linear-gradient(90deg,var(--swatch) var(--pct),var(--shade) var(--pct))}
+[data-theme=night] .callouts {fill:var(--text)}
+[data-theme=night] .callouts path {stroke:#8abbb2}
+[data-theme=night] .btn.danger {background:#3a2528;border-color:#714143}
+[data-theme=night] #reminder {color:#ffe0a5;background:#3a3525}
+[data-theme=night] #reminder button {background:var(--card)}
+[data-theme=night] #plans .task-list:has(.empty) {background:var(--shade);border-color:var(--border)}
+[data-theme=night] #plans :is(.plan-actions button,.plan-date) {color:#badbd3}
+[data-theme=night] #plans :is(.plan-actions button:hover,.plan-actions .plan-start,.done .prio,#planTitle) {background:var(--shade);color:#9eead0}
+[data-theme=night] #plans .plan-date.late {color:#ff9888}
+[data-theme=night] #stats {--forest:#a6e1cf;--mist:#1a363b;--fine:var(--border);--pine:#91dbc3;--muted:#abc5bf}
+[data-theme=night] #stats :is(.segments,.date-select,.date-line button,.year-nav button,#pieToday,#thisYear,#moreHistory,.history-item:hover,.chart-bar-bg) {background:var(--shade)}
+[data-theme=night] #stats .segments [aria-pressed=true] {background:#126653}
+[data-theme=night] #stats .metrics h2 {color:var(--muted)}
+[data-theme=night] #stats .metrics article:last-child {background:#302e25;border-color:#493f2b}
+[data-theme=night] #stats .metrics article:last-child strong {color:var(--gold)}
+[data-theme=night] #stats .heat-card {--h0:#233c42;--h1:#215954;--h2:#237969;--h3:#37a587;--h4:#68d6a9;--h5:#bbeeb8}
+[data-theme=night] #stats .heat-cell:disabled {background:#192f34}
+[data-theme=night] #stats #heatGrid:before,[data-theme=night] #stats .weekday {background:var(--card);box-shadow:4px 0 var(--card)}
+[data-theme=night] #stats #heatGrid button.month:enabled:hover {color:#f9dd9e}
+[data-theme=night] #stats #trend {background:repeating-linear-gradient(to top,transparent 0 38px,var(--border) 38px 39px)}
+[data-theme=night] #stats #subjectChart .chart-bar-bg {background:var(--shade)}
+[data-theme=night] #plans .check:not(.checked) {background:var(--bg);border-color:#739c91}
+[data-theme=night] #plans .prio-high {background:#4b302d;color:#ffb09a}
+[data-theme=night] #plans .prio-med {background:#463e29;color:#ffdb91}
+[data-theme=night] #plans .prio-low {background:#283e50;color:#b8dcf3}
+[data-theme=night] #plans .done .prio {background:var(--shade);color:#92bbaf}
+[data-theme=night] .phase-label:before {box-shadow:0 0 0 3px #32504d}

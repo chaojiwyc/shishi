@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <title>拾时</title>
+  <rect width="32" height="32" rx="7" fill="#004338"/>
+  <path d="M16.5 6.5A10.2 10.2 0 1 0 25.5 16" fill="none" stroke="#fff8e9" stroke-width="2.35" stroke-linecap="round"/>
+  <path d="M19 13C18 5 23 6 29 3Q29 14 19 13Z" fill="#98d27b"/>
+  <path d="M15.5 10V16.5Q19 15 24 9" fill="none" stroke="#ffdb74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="15.5" cy="16.5" r="1.7" fill="#ffdb74"/>
+</svg>

@@ -1,0 +1,85 @@
+/* 拾时 · 学习计划 */
+#plans:not([hidden]) {
+  display:grid;
+  grid-template-columns:minmax(265px,.82fr) minmax(0,2fr);
+  gap:20px;
+}
+#plans .page-title,#plans .plan-board,#plans .plan-undo {grid-column:1/-1}
+#plans .page-title,#plans .plan-card {margin:0}
+#plans .plan-progress {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:radial-gradient(ellipse at 95% 160%,#2f756c 0 48%,transparent 48.5%),radial-gradient(ellipse at 100% 162%,#21655e 0 56%,transparent 56.5%),linear-gradient(120deg,#103e43,#14574e);
+  border:none;color:#fff
+}
+#plans .plan-progress h2 {font-size:15px;font-weight:500;color:#d7eee8;margin:0}
+#plans .plan-progress h2:before {display:none}
+#plans .plan-progress p {font-size:13px;color:#cce7dc}
+#plans #planRatio {font-size:16px;margin:4px 0;color:#ffedc2}
+#plans #planRatio b {font-size:34px;line-height:1.35}
+#plans .plan-dial {position:relative;width:clamp(78px,8vw,98px);aspect-ratio:1;display:grid;place-items:center;color:#ffeab3;font-size:20px;font-variant-numeric:tabular-nums}
+#plans .plan-dial svg {width:100%;position:absolute;inset:0;transform:rotate(-90deg);fill:none;stroke:#ffffff26;stroke-width:7}
+#plans #planArc {stroke:#ffda8c;transition:stroke-dasharray .25s ease}
+#plans .task-form {display:grid;grid-template-columns:minmax(148px,1.5fr) minmax(116px,1fr) auto;gap:10px}
+#plans .task-form input,#plans .task-form select {width:100%;min-width:0;height:42px;color:var(--text);font-family:inherit}
+#plans #taskInput {grid-column:1/-1}
+#plans #addTaskBtn {padding:0 23px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;height:42px}
+#plans #taskStats {font-size:13px;margin:0;line-height:1.6}
+#plans .task-item {padding:18px 4px;gap:16px}
+#plans .check {width:23px;height:23px;border:1.5px solid #9cbab0}
+#plans .check.checked {background:#177966;border-color:#177966}
+#plans .check:hover {border-color:#177966}
+#plans .task-text {font-size:16px;font-weight:600;line-height:1.6;overflow-wrap:anywhere}
+#plans .task-tags {gap:12px;flex-wrap:wrap;margin-top:7px}
+#plans .prio,#plans .plan-date {display:inline-flex;width:auto;height:auto;align-items:center;gap:5px;font-size:12px;line-height:1.6}
+#plans .task-tags svg {width:14px;height:14px}
+#plans .prio {padding:3px 8px;border-radius:7px}
+#plans .prio-high {background:#fff1ec;color:#b2492e}
+#plans .prio-med {background:#fcf5e3;color:#92621c}
+#plans .prio-low {background:#edf3f8;color:#48637a}
+#plans .plan-date {color:var(--muted)}
+#plans .plan-date.due {color:var(--accent)}
+#plans .plan-date.late {color:#b2492e}
+#plans .done .prio {background:#f2f5f4;color:var(--muted)}
+#plans .plan-actions {display:flex;gap:6px;align-items:center}
+#plans .plan-actions button {height:36px;min-width:36px;border:none;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;color:#607d75;cursor:pointer}
+#plans .plan-actions .plan-start {padding:0 14px;background:#eaf5ef;color:var(--accent);gap:6px;font-size:13px;font-weight:600;margin-right:4px}
+#plans .plan-start svg {width:15px;height:15px}
+#plans .plan-actions button:hover {background:#deeee7;color:var(--accent)}
+#plans .plan-actions [data-del-task]:hover {color:#b2492e;background:#fff1ec}
+#plans .plan-undo {position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#123e3c;color:white;box-shadow:0 8px 24px #123e3c24;padding:12px 18px;border-radius:14px;z-index:30;font-size:14px;white-space:nowrap}
+#plans .plan-undo button {cursor:pointer;margin-left:20px;border:none;background:none;color:#ffdc93;font-weight:600;padding:4px}
+#planDialog {width:min(460px,94vw)}
+#planDialog label {font-size:14px;color:var(--muted)}
+#planDialog input,#planDialog select {width:100%;color:var(--text);height:44px;display:block;font:inherit;margin:8px 0 20px;padding:8px;border:1px solid var(--border);border-radius:10px;background:white}
+#planDialog #editPlanFields>div {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+#planDialog .plan-choices {display:flex;gap:12px;margin-top:10px}
+#planDialog p {text-align:left;line-height:1.65;font-size:14px;overflow-wrap:anywhere;margin-bottom:20px}
+#planDialog #planTitle {padding:12px 16px;background:#f1f7f3;border-radius:12px;font-weight:600}
+#planDialog #planMode {color:var(--muted);font-size:13px}
+@media(min-width:1060px){
+  #plans .task-form {grid-template-columns:minmax(0,1fr) 156px 118px auto}
+  #plans #taskInput {grid-column:auto}
+  #plans .plan-card {display:flex;flex-direction:column;justify-content:center}
+  #plans .plan-card h2 {margin-bottom:18px}
+}
+@media(max-width:780px){
+  #plans:not([hidden]) {grid-template-columns:minmax(0,1fr);gap:14px}
+  #plans .plan-progress {padding:16px 24px}
+  #plans .task-item {gap:10px}
+}
+@media(max-width:580px){
+  #plans .task-item {display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px 10px;align-items:start;padding:14px 0}
+  #plans .task-tags {gap:5px 10px}
+  #plans .task-text {font-size:15px}
+  #plans .plan-actions {grid-column:2;justify-content:flex-end}
+  #plans .plan-start {margin-right:auto!important}
+  #plans .task-form {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  #plans .task-form input,#plans .task-form select {font-size:13px;padding:6px}
+  #plans #addTaskBtn {grid-column:1/-1}
+}
+@media(max-width:380px){
+  #plans .task-form,#planDialog #editPlanFields>div {grid-template-columns:minmax(0,1fr)}
+  #plans .plan-progress {padding:16px}
+  #plans .plan-actions {grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){#plans #planArc {transition:none}}
