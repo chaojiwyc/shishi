@@ -1,0 +1,197 @@
+/* 拾时 · 数据统计。所有样式都限制在本页。 */
+#stats {
+  --forest:#0f5448;
+  --fine:#e5eee7;
+  --mist:#f2f7f3;
+  --pine:#177867;
+  --muted:#5a736e;
+  --amber:#bc7a24;
+  font-variant-numeric:tabular-nums;
+  scroll-margin-top:104px;
+}
+#stats .page-title {margin-bottom:14px}
+#stats .page-title h1 {font-size:25px;letter-spacing:.04em}
+#stats .segments {background:#e4ede7}
+#stats .segments [aria-pressed=true]{color:white;background:var(--forest);box-shadow:0 2px 5px #173d3220}
+#stats .date-line {margin-bottom:20px}
+#stats :is(#pieToday,#thisYear) {background:#e7f2eb;color:var(--forest);border-color:transparent}
+#stats :is(#pieToday,#thisYear):hover {background:#d7e9df}
+#stats button:focus-visible {outline:2px solid var(--pine);outline-offset:3px}
+#stats #pieDate:focus-visible {outline:0}
+#stats .date-select:focus-within {outline:2px solid var(--pine)}
+#stats .date-line input {min-width:0}
+#stats .metrics {gap:18px}
+#stats .metrics article {position:relative;isolation:isolate;overflow:hidden;padding:20px 24px}
+#stats .metrics article:first-child {
+  background:radial-gradient(ellipse 55% 125% at 112% 151%,#32746a99 0 77%,transparent 78%),
+             radial-gradient(ellipse 65% 178% at 116% 155%,#2b696080 0 71%,transparent 72%),
+             linear-gradient(110deg,#10453f,#126557);
+}
+#stats .metrics article:last-child {background:linear-gradient(110deg,#fffefa,#fffaf0);border-color:#ece7d8}
+#stats .metrics h2 {font-weight:600;color:#45655d;letter-spacing:.035em}
+#stats .metrics strong {font-size:clamp(30px,3.2vw,39px);line-height:1.55;letter-spacing:-.02em}
+#stats .metrics article:first-child strong {color:#ffe4a2}
+#stats .metrics article:first-child :is(h2,small) {color:#e1f2e9}
+#stats .metrics em {letter-spacing:0;font-size:15px}
+#stats .metrics small {font-size:12.5px}
+#stats .metrics article:after {
+  position:absolute;right:20px;top:20px;content:"";width:24px;height:24px;
+  z-index:-1;background:var(--pine);opacity:.75;
+  mask:var(--glyph) center/contain no-repeat;
+}
+#stats .metrics article:first-child:after {
+  background:#ffe4a2;opacity:1;
+  --glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-linecap='round' stroke-width='1.7'%3E%3Ccircle cx='12' cy='12' r='9.4'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E")
+}
+#stats .metrics article:nth-child(2):after {
+  --glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='5'/%3E%3Cpath d='M7.5 12v4m4.5-8v8m4.5-6v6'/%3E%3C/svg%3E")
+}
+#stats .metrics article:last-child:after {
+  background:var(--amber);
+  --glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.5a9.5 9.5 0 1 0 9.5 9.5M12 7a5 5 0 1 0 5 5m-5 0 7-7m0 0v-3l-3 3v3h3l3-3h-3'/%3E%3C/svg%3E")
+}
+#stats .metrics article:last-child strong {color:#825719}
+#stats #dayNote {margin:10px 0 0;padding:12px 0 0;border-top:1px solid var(--fine);line-height:1.7}
+#stats #dailyPie {width:100%;max-width:515px;justify-self:center}
+#stats .daily-body {grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:4%}
+#stats #subjectCount {padding:4px 11px;border-radius:14px;font-size:12px;background:var(--mist);color:var(--forest)}
+#stats #breakdown {min-width:0}
+#stats #pieList li {padding:14px 0 12px}
+#stats #pieList li:after {height:4px}
+#stats #pieList b {font-size:15px;color:var(--forest)}
+#stats .empty {background:var(--mist);border-radius:12px;padding:24px 12px}
+#stats #noSessions {padding:38px 12px}
+#stats #noSessions a {margin-left:6px;font-weight:600}
+
+/* 热力图与日期交互 */
+#stats .heat-card {
+  --h0:#e8efeb;--h1:#bee4d0;--h2:#85c9aa;--h3:#45a58a;--h4:#187c67;--h5:#0b4e46;
+}
+#stats .heat-summary {margin:14px 0 16px;word-spacing:3px}
+#stats .heat-summary b {color:var(--forest);font-weight:650;font-size:22px}
+#heatFilter {display:inline-flex;align-items:center;margin-right:auto;position:relative;max-width:100%;color:var(--forest)}
+#heatFilter i {pointer-events:none;position:absolute;left:12px;border-radius:50%;width:9px;height:9px;background:var(--subject-color);
+  box-shadow:0 0 0 1px var(--fine)}
+#heatFilter .glyph {pointer-events:none;position:absolute;right:10px;width:16px;height:16px}
+#heatSubject {appearance:none;field-sizing:content;max-width:196px;min-width:120px;padding:7px 32px 7px 29px;
+  border-radius:10px;border:1px solid var(--border);background:var(--card);color:inherit;font-size:13px;
+  font-weight:600;cursor:pointer;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#heatSubject:hover {border-color:var(--pine)}
+#heatSubject option {color:var(--text)}
+#heatFilter.filtered select {background:var(--mist);border-color:var(--mist)}
+#heatFilter:not(.filtered) i {background:conic-gradient(#168570 0 34%,#e1a24a 34% 67%,#547fc0 67%)}
+#heatGrid .heat-cell {touch-action:manipulation}
+#heatDetail {overflow-wrap:anywhere}
+@media(max-width:610px) {
+  #heatFilter {order:1;margin-right:0;flex-basis:100%;margin-top:5px}
+  #heatSubject {width:100%;max-width:100%}
+}
+#stats .year-nav {gap:12px}
+#stats .year-nav button {background:white}
+#stats .year-nav button:enabled:hover {background:var(--mist)}
+#stats #heatGrid {font-size:12px;color:var(--muted);min-width:920px}
+#stats #heatGrid button.month {
+  background:none;border:0;font:inherit;font-weight:600;
+  color:var(--forest);text-align:left;cursor:pointer;border-radius:4px;
+}
+#stats #heatGrid button.month:enabled:hover {color:#117159;text-decoration:underline;text-underline-offset:3px}
+#stats #heatGrid button.month:disabled {color:#91a8a1;cursor:default}
+#stats .heat-scroll {padding-top:6px;scrollbar-color:#c7ddd3 transparent}
+#stats .heat-cell {border-radius:3.5px;box-shadow:inset 0 0 0 1px #16463605}
+#stats .heat-cell[data-level="0"] {background:var(--h0)}
+#stats .heat-cell[data-level="1"] {background:var(--h1)}
+#stats .heat-cell[data-level="2"] {background:var(--h2)}
+#stats .heat-cell[data-level="3"] {background:var(--h3)}
+#stats .heat-cell[data-level="4"] {background:var(--h4)}
+#stats .heat-cell[data-level="5"] {background:var(--h5)}
+#stats .heat-cell:disabled {background:#f6f9f7;box-shadow:none}
+#stats .heat-cell.picked {outline:2px solid #d89b3e;outline-offset:1px}
+#stats .heat-cell:enabled:is(:focus-visible,:hover) {outline:2px solid var(--forest);outline-offset:1px}
+#stats .heat-foot {gap:10px;margin-top:12px}
+#stats #heatDetail {padding:7px 11px;border-radius:9px;color:var(--forest);background:var(--mist)}
+#stats .scale {gap:12px}
+#stats .scale span {display:inline-flex;align-items:center;white-space:nowrap;gap:5px}
+#stats .scale span i {margin:0}
+#stats .scale i[data-level="0"] {background:var(--h0)}
+#stats .scale i[data-level="1"] {background:var(--h1)}
+#stats .scale i[data-level="2"] {background:var(--h2)}
+#stats .scale i[data-level="3"] {background:var(--h3)}
+#stats .scale i[data-level="4"] {background:var(--h4)}
+#stats .scale i[data-level="5"] {background:var(--h5)}
+#stats .heat-help {margin-top:12px}
+
+/* 七天趋势和学习记录 */
+#stats .week-plot {position:relative;margin-top:15px}
+#stats #trend,#stats .week-controls {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0}
+#stats #trend {margin:0;background:repeating-linear-gradient(to top,transparent 0 38px,#edf2ef 38px 39px);background-position:0 21px}
+#stats #trend div {padding:0 0 2px;gap:9px}
+#stats #trend i {background:linear-gradient(#55ab90,#188271);width:min(54%,32px)}
+#stats #trend div:last-child i {background:linear-gradient(#f1ca75,#dfa345)}
+#stats .week-controls {position:absolute;inset:0}
+#stats .week-controls button {min-width:0;cursor:pointer;background:none;border:none;border-radius:10px}
+#stats .week-controls button:enabled:hover {background:#167a610e}
+#stats #trendSummary {padding:9px 5px;border-radius:10px;background:var(--mist);font-size:13px;color:var(--forest);font-weight:500}
+#stats #subjectChart .chart-row {gap:12px;margin-bottom:19px;line-height:1.6}
+#stats #subjectChart .chart-name {font-size:14px;color:var(--text);width:26%}
+#stats #subjectChart .chart-bar-bg {height:10px;background:#f0f4f1}
+#stats #subjectChart .chart-val {font-size:13px;width:92px;color:var(--text)}
+#stats .history-list {margin-top:18px}
+#stats .history-item {padding:12px 6px;border-bottom:1px solid var(--fine);gap:14px}
+#stats .history-item:last-child {border-bottom:0}
+#stats .history-item:hover {background:#f7fbf8}
+#stats .history-item .dot {height:10px;width:10px;box-shadow:0 0 0 4px #17473808}
+#stats .history-main {display:grid;grid-template-columns:minmax(0,1fr) minmax(148px,.6fr);align-items:center;gap:8px}
+#stats .history-subject {font-size:14px}
+#stats .history-time {font-size:13px;color:var(--muted)}
+#stats .history-dur {min-width:110px;font-size:14px;text-align:right;color:var(--forest)}
+#stats .history-item button {color:#7a948d;width:32px;height:32px;border-radius:10px}
+#stats .history-item button:hover {color:#ae4141;background:#fff1ee}
+#stats #moreHistory {color:var(--forest);font-size:13px}
+#stats .backup-card .primary {box-shadow:none}
+#stats .backup-card output:empty {display:none}
+#stats .archive {padding-top:18px;padding-bottom:18px}
+
+@media (max-width:900px) {
+  #stats .metrics {gap:12px}
+  #stats .metrics article {padding:17px}
+  #stats #heatGrid {min-width:1130px}
+  #stats .metrics article:after {right:16px;top:15px;width:20px;height:20px}
+}
+@media(max-width:800px){
+  #stats .daily-body {grid-template-columns:minmax(0,1fr);gap:0}
+  #stats .history-main {display:flex;align-items:flex-start;gap:2px}
+  #stats .history-time {font-size:12px}
+  #stats .history-dur {min-width:0}
+}
+@media(max-width:640px){
+  #stats .metrics article {padding:14px}
+  #stats .metrics strong {font-size:25px}
+  #stats .metrics em {font-size:13px}
+  #stats .metrics h2 {font-size:13px}
+  #stats .metrics article:first-child strong {font-size:30px}
+  #stats .metrics article:after {width:17px;height:17px;top:15px;right:11px}
+  #stats .metrics small {font-size:12px;overflow-wrap:anywhere}
+  #stats .page-title h1 {font-size:22px}
+  #stats .year-nav {gap:6px}
+  #stats .scale {gap:8px}
+  #stats .scale span {gap:3px}
+  #stats .heat-summary {font-size:12px;word-spacing:normal;margin:10px 0 12px}
+  #stats .heat-summary b {font-size:16px}
+  #stats .history-item {gap:9px;padding:10px 2px}
+  #stats .history-subject,#stats .history-dur,#stats #subjectChart .chart-val {font-size:13px}
+  #stats .history-dur {max-width:40%;overflow-wrap:anywhere}
+  #stats #subjectChart .chart-val {width:76px}
+  #stats #subjectChart .chart-name {font-size:13px}
+  #stats #subjectChart .chart-row {gap:9px}
+  #stats #pieList b {font-size:13px}
+  #stats .date-line {row-gap:8px}
+}
+@media(max-width:400px){
+  #stats .metrics {gap:8px}
+  #stats .metrics article:not(:first-child):after {display:none}
+  #stats .scale {font-size:10px;gap:6px}
+  #stats .scale i {width:9px}
+  #stats .history-time {font-size:11px}
+  #stats #trendSummary {font-size:12px}
+  #stats .heat-help {font-size:11px}
+}

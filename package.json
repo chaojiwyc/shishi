@@ -6,7 +6,7 @@
     "node": ">=22.13.0"
   },
   "scripts": {
-    "test": "node --test test/merge.test.cjs test/sync-store.test.cjs test/sync.test.cjs test/timer.test.cjs test/wake.test.cjs scripts/shishi-offline/offline.test.cjs",
+    "test": "node --test test/merge.test.cjs test/sync-store.test.cjs test/sync.test.cjs test/timer.test.cjs test/wake.test.cjs scripts/shishi-offline/offline.test.cjs test/local/*.test.cjs",
     "offline:generate": "node scripts/shishi-offline/generate.cjs .",
     "db:local": "node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_cheerful_stature.sql",
     "install:ci": "node scripts/install-ci.mjs",

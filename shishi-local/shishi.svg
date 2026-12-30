@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360" role="img" aria-labelledby="name">
+  <title id="name">拾时</title>
+  <defs>
+    <linearGradient id="pine" x1="0" y1="0" x2=".48" y2="1">
+      <stop stop-color="#005448"/>
+      <stop offset=".53" stop-color="#003f35"/>
+      <stop offset="1" stop-color="#00362d"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1=".15" y1="0" x2=".56" y2="1">
+      <stop stop-color="#c8e399"/>
+      <stop offset=".49" stop-color="#83b96d"/>
+      <stop offset="1" stop-color="#559b5c"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2=".08" y2="1">
+      <stop stop-color="#ffeb9c"/>
+      <stop offset="1" stop-color="#ffc453"/>
+    </linearGradient>
+    <linearGradient id="pin" x1=".28" y1="0" x2=".6" y2="1">
+      <stop stop-color="#ffefa9"/>
+      <stop offset="1" stop-color="#f6b740"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="360" rx="80" fill="url(#pine)"/>
+  <path fill="#fff6e6" d="M196 63C203 65 201 76 194 75A111 111 0 1 0 285 166C284 158 295 157 297 165A127 127 0 1 1 196 63Z"/>
+  <path fill="url(#leaf)" d="M221 150C218 124 216 96 238 76C266 50 302 65 322 45C320 109 296 154 221 150Z"/>
+  <path fill="url(#gold)" d="M168 185V110A7 7 0 0 1 182 110V176C201 166 213 152 229 133C251 106 274 89 300 76C274 97 257 114 238 140C221 164 201 181 181 190L168 185Z"/>
+  <circle cx="175" cy="186" r="14" fill="url(#pin)"/>
+</svg>

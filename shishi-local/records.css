@@ -1,0 +1,77 @@
+/* 首页和统计页共用原生弹窗，继承拾时主题与日夜配色。 */
+#recordDialog {
+  --record-error:#a73a27;
+  --record-soft:#e8f4ed;
+  --record-warn:#77501d;
+  --record-note:#fff6df;
+  width:min(472px,94vw);padding:22px 26px 25px;max-height:92vh;max-height:92dvh;
+  overscroll-behavior:contain;overflow:auto;border-radius:23px;background:var(--card);
+  box-shadow:0 20px 80px #001b2245;font-variant-numeric:tabular-nums
+}
+[data-theme=night] #recordDialog {
+  --record-error:#ffb0a4;
+  --record-soft:#193e39;
+  --record-warn:#f8d898;
+  --record-note:#352f23;
+}
+#recordForm {text-align:left}
+#recordForm .record-head,#recordForm .record-actions {display:flex;align-items:center;justify-content:space-between;gap:12px}
+#recordForm .record-head {margin:-5px 0 14px}
+#recordHeading {font-size:21px;letter-spacing:.04em;margin:0}
+#recordClose {
+  display:grid;place-items:center;flex:none;border:0;background:none;color:var(--muted);
+  border-radius:50%;width:40px;height:40px;cursor:pointer
+}
+#recordClose:hover {background:var(--bg);color:var(--accent)}
+#recordForm label,#recordForm legend {font-size:15px;font-weight:600;min-width:0}
+#recordForm small {font-size:13px;font-weight:400;color:var(--muted);margin-left:6px}
+#recordForm input {
+  margin:7px 0 0;height:45px;min-width:0;padding:9px 12px;
+  font:inherit;font-weight:400;font-size:16px;line-height:1.4;font-variant-numeric:tabular-nums;
+  color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:11px
+}
+#recordForm input:focus {border-color:var(--accent);outline:2px solid var(--record-soft);outline-offset:1px}
+#recordForm input[aria-invalid=true] {border-color:var(--record-error)}
+#recordForm .record-picker {position:relative}
+#recordForm .record-picker i {position:absolute;left:16px;top:50%;width:10px;height:10px;border-radius:50%;transform:translateY(-50%);pointer-events:none}
+#recordForm #recordSubject {padding-left:37px}
+#recordForm .record-start {display:grid;grid-template-columns:1.1fr 1fr;gap:12px;margin-top:17px}
+#recordDay {margin-top:8px;color:var(--muted);font-size:13px}
+#recordForm fieldset {border:0;min-width:0;margin-top:18px}
+#recordForm .record-duration {display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:10px}
+#recordForm .record-duration label {position:relative;margin-top:7px;font-size:14px;font-weight:400;color:var(--muted)}
+#recordForm .record-duration span {position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none}
+#recordForm .record-duration input {height:48px;margin:0;padding-right:35px;font-size:21px;font-weight:600;text-align:center}
+#recordForm #recordHours {padding-right:48px}
+#recordForm .record-duration input::-webkit-inner-spin-button {appearance:none;margin:0}
+#recordForm .record-presets {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:11px}
+#recordForm .record-presets button {
+  min-height:34px;border:1px solid var(--border);background:transparent;cursor:pointer;
+  font-size:14px;color:var(--muted);border-radius:99px;white-space:nowrap
+}
+#recordForm .record-presets button:hover {border-color:var(--accent);color:var(--accent)}
+#recordForm .record-presets [aria-pressed=true] {background:var(--record-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+#recordHint,#recordError {font-size:14px;overflow-wrap:anywhere;line-height:1.6;margin-top:15px}
+#recordHint {padding:9px 12px;border-radius:10px;background:var(--record-note);color:var(--record-warn)}
+#recordError {color:var(--record-error)}
+#recordForm .record-actions {margin-top:22px}
+#recordForm .btn {min-height:45px}
+@media(max-width:480px){
+  #recordDialog {padding:17px}
+  #recordForm .record-start {gap:9px}
+  #recordForm input {padding-inline:7px}
+  #recordForm .record-duration {gap:7px}
+  #recordForm .record-duration span {right:8px;font-size:13px}
+  #recordForm .record-duration input {padding-right:28px;font-size:18px}
+  #recordForm #recordHours {padding-right:39px}
+  #recordForm .record-presets {gap:5px}
+  #recordForm .record-presets button {font-size:13px;min-height:38px}
+}
+@media(max-width:375px){
+  #recordForm .record-start {grid-template-columns:1fr}
+  #recordForm .record-presets button {font-size:12px}
+}
+@media(max-height:620px){
+  #recordForm .record-head {margin-bottom:6px}
+  #recordForm .record-start,#recordForm fieldset,#recordForm .record-actions {margin-top:12px}
+}

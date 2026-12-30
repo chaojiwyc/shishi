@@ -66,3 +66,9 @@ yarn-error.log*
 /backups/
 /qa/
 /.sites-checkout/
+
+# Machine-specific desktop files
+/shishi-local/*.exe
+/shishi-local/*.json
+/shishi-local/legacy-transfer.js
+/shishi-local/shishi-signal.css
